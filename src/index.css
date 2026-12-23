@@ -125,6 +125,15 @@
     border-radius: 0 !important;
   }
 
+  /* Page breaks: never strand a heading, or split a project or job across pages */
+  .print-sheet h2 {
+    break-after: avoid;
+  }
+
+  .print-keep {
+    break-inside: avoid;
+  }
+
   a {
     color: #0f172a !important;
     text-decoration: none !important;

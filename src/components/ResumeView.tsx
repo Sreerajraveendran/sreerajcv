@@ -142,7 +142,7 @@ export function ResumeView({ onClose }: ResumeViewProps) {
           </h2>
           <div className="mt-2.5 space-y-3.5">
             {PROJECTS.map((project) => (
-              <div key={project.id}>
+              <div key={project.id} className="print-keep">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <span className="text-[13px] font-bold text-slate-950">
@@ -185,7 +185,7 @@ export function ResumeView({ onClose }: ResumeViewProps) {
         </section>
 
         {/* Experience */}
-        <section className="mt-4 border-t border-slate-200 pt-3.5">
+        <section className="print-keep mt-4 border-t border-slate-200 pt-3.5">
           <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-900">
             Experience
           </h2>
@@ -215,7 +215,7 @@ export function ResumeView({ onClose }: ResumeViewProps) {
         </section>
 
         {/* Education */}
-        <section className="mt-4 border-t border-slate-200 pt-3.5">
+        <section className="print-keep mt-4 border-t border-slate-200 pt-3.5">
           <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-900">
             Education
           </h2>
