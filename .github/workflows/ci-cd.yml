@@ -1,0 +1,77 @@
+# Pull request: lint, type check, build, browser test.
+# main: the same checks, then the exact files that were tested go live on GitHub Pages.
+name: CI/CD
+
+on:
+  pull_request:
+    paths-ignore: ['**.md']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer commit replaces an unfinished PR run; a deploy is never cut short.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # One job on purpose: splitting it would repeat npm ci in each.
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run lint
+      # Pull requests only, so a newly published advisory can't block an urgent deploy
+      - if: github.event_name == 'pull_request'
+        run: npm audit --audit-level=high
+      - name: Type check and build
+        run: npm run build
+      # Served under /sreerajcv/ by a plain file server, like Pages: a wrong Vite base fails here
+      - name: Browser smoke test
+        run: |
+          site=$(mktemp -d)
+          cp -r dist "$site/sreerajcv"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$site" > /dev/null 2>&1 &
+          trap 'kill %1' EXIT
+          url=http://127.0.0.1:4173/sreerajcv/
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null "$url"
+          timeout 60 google-chrome --headless --no-sandbox --virtual-time-budget=5000 --dump-dom "$url" > "$site/page.html"
+          for text in "SeniorOps AI" "PharmaCore" "NurseConnect"; do
+            grep -q "$text" "$site/page.html" || { echo "::error::'$text' is missing from the page"; exit 1; }
+          done
+          echo "Page renders with all three projects"
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write # proves to Pages which workflow is deploying; no stored secrets
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check the live site
+        env:
+          URL: ${{ steps.pages.outputs.page_url }}
+        run: curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null "$URL"
