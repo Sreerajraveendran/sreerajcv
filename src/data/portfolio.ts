@@ -91,6 +91,8 @@ export const PROFILE = {
   githubHandle: 'github.com/Sreerajraveendran',
   linkedin: 'https://www.linkedin.com/in/sreeraj-r-3a68591b7',
   linkedinHandle: 'linkedin.com/in/sreeraj-r-3a68591b7',
+  portfolio: 'https://sreerajraveendran.github.io/sreerajcv/',
+  portfolioHandle: 'sreerajraveendran.github.io/sreerajcv',
   experience: [
     {
       role: 'Quality Assurance Automation Engineer',

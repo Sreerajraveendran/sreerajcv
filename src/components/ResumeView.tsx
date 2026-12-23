@@ -87,6 +87,15 @@ export function ResumeView({ onClose }: ResumeViewProps) {
             >
               {PROFILE.linkedinHandle}
             </a>
+            <span>·</span>
+            <a
+              href={PROFILE.portfolio}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:underline"
+            >
+              {PROFILE.portfolioHandle}
+            </a>
           </div>
         </header>
 
