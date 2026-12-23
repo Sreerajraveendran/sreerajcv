@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0b0e14;
+  --color-surface: #111620;
+  --color-surface-elevated: #161c29;
+  --color-ink: #e6edf3;
+  --color-ink-muted: #94a3b8;
+  --color-ink-subtle: #64748b;
+  --color-hairline: rgba(148, 163, 184, 0.14);
+  --color-accent: #10b981;
+  --color-accent-bright: #34d399;
+  --color-signal-amber: #d99b26;
+}
+
+@layer base {
+  html {
+    background-color: #0b0e14;
+    color: #e6edf3;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100dvh;
+    background-color: #0b0e14;
+  }
+}
+
+/* Subtle engineering blueprint grid — fixed opacity, zero performance cost */
+.bg-grid-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-radial-top {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% -10%,
+    rgba(16, 185, 129, 0.11),
+    transparent 70%
+  );
+}
+
+/* Animated packet flow along SVG architecture edges */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.edge-flow {
+  stroke-dasharray: 5 7;
+  animation: flowDash 1.8s linear infinite;
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.88);
+  }
+}
+
+.status-dot-pulse {
+  animation: subtlePulse 2.4s ease-in-out infinite;
+}
+
+/* Thin clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0e14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
+
+/* Print styles for crisp A4 Resume export */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10pt;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border-radius: 0 !important;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+}
